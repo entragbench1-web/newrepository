@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* All sections get offset for 64px sticky navbar */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, a, [role="button"] {
+  cursor: pointer;
+}
+
+/* Dark mode for Hero floor chips */
+.dark .floor-chip {
+  background: var(--chip-bg-dark) !important;
+  border-color: var(--chip-border-dark) !important;
+}
+.dark .floor-chip > div {
+  background: var(--chip-bg-dark) !important;
+  border-color: var(--chip-border-dark) !important;
+}
+
+/* Dark mode for WhySection "What AI often sees" cards */
+.dark .ai-sees-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Dark mode for Step2 tree nodes */
+.dark .tree-node-0 { background: #1e3a5f !important; border-color: #3b5a8a !important; color: #93c5fd !important; }
+.dark .tree-node-1 { background: #1e2d4a !important; border-color: #3b5a8a !important; color: #60a5fa !important; }
+.dark .tree-node-2 { background: #2d1f4a !important; border-color: #5b3fa0 !important; color: #a78bfa !important; }
+.dark .tree-node-3 { background: #1a3a2a !important; border-color: #2d6a4f !important; color: #4ade80 !important; }
+.dark .tree-node-4 { background: #3a2a10 !important; border-color: #78560a !important; color: #fbbf24 !important; }
+.dark .tree-node-5 { background: #3a1020 !important; border-color: #7a1a30 !important; color: #fb7185 !important; }
+.dark .tree-node-6 { background: #0f2a28 !important; border-color: #1a5a54 !important; color: #2dd4bf !important; }
+
+/* Dark mode for SVG foreignObject nodes (WhySection NeedsNetwork) */
+.dark .dark-node-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+.dark .dark-node-text {
+  color: #e2e8f0 !important;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-25%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dot period accent */
+.dot-blue::after { content: '.'; color: #3b82f6; }
+.dot-purple::after { content: '.'; color: #8b5cf6; }
+.dot-cyan::after { content: '.'; color: #06b6d4; }
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+}
+
+/* Glow blobs */
+.blob-cyan {
+  background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%);
+}
+.blob-purple {
+  background: radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%);
+}
+.blob-blue {
+  background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+}
+
+/* Dashed connectors */
+.dashed-line {
+  border: 2px dashed rgba(99,102,241,0.35);
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+}
+.dark .gradient-border {
+  background: #111827;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
